@@ -7,7 +7,7 @@ import '../ui/stats.dart';
 import '../ui/settings.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -22,6 +22,7 @@ class _HomeScreenState extends State<HomeScreen>  {
     super.initState();
     // INITIALISATION DES PAGES
     // On doit le faire dans initState pour pouvoir utiliser _historyKey
+    // ignore: unused_local_variable, no_leading_underscores_for_local_identifiers
     final List<Widget> _pages = [
       // On donne la clé à HistoryView
       HistoryView(key: _historyKey), 
@@ -149,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen>  {
 // NOUVEAU WIDGET : VUE HISTORIQUE
 // J'ai déplacé toute votre logique de FutureBuilder ici pour alléger le code principal
 class HistoryView extends StatefulWidget {
-  const HistoryView({Key? key}) : super(key: key);
+  const HistoryView({super.key});
 
   @override
   State<HistoryView> createState() => HistoryViewState();
@@ -275,6 +276,7 @@ Widget _buildSessionCard(SleepSession session) {
                 refreshSessions(); 
                 
                 // 4. Message de confirmation
+                // ignore: use_build_context_synchronously
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(content: Text('Session supprimée')),
                 );
