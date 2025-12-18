@@ -81,4 +81,9 @@ class DatabaseHelper {
       whereArgs: [id],
     );
   }
+  // Supprime TOUTES les sessions (Attention !)
+  Future<int> deleteAllSessions() async {
+    final db = await instance.database;
+    return await db.delete('sleep_sessions');
+  }
 }

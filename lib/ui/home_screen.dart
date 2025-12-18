@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import '../database/database_helper.dart';
 import '../models/sleep_session.dart';
 import '../ui/stats.dart';
-import '../ui/settings.dart';
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,12 +22,12 @@ class _HomeScreenState extends State<HomeScreen>  {
     super.initState();
     // INITIALISATION DES PAGES
     // On doit le faire dans initState pour pouvoir utiliser _historyKey
-    // ignore: unused_local_variable, no_leading_underscores_for_local_identifiers
-    final List<Widget> _pages = [
+    
+      _pages = [
       // On donne la clé à HistoryView
       HistoryView(key: _historyKey), 
       const StatScreen(),
-      const SettingsScreen(),
+      
     ];
   }
   @override
@@ -62,12 +62,14 @@ class _HomeScreenState extends State<HomeScreen>  {
               onSelected: (value) {
                 // Action selon l'option choisie
                 if (value == 'parametres') {
-                  Navigator.pushNamed(context, '/add');
-                  ;
+                  Navigator.pushNamed(context, '/settings_screen');
+                /*  
                 } else if (value == 'profil') {
-                  debugPrint("Profil sélectionné");
-                } else if (value == 'deconnexion') {
-                  debugPrint("Déconnexion sélectionnée");
+                  Navigator.pushNamed(context, '/profile_screen');
+                  */
+                } else if (value == 'about') {
+                  Navigator.pushNamed(context, '/about_screen');
+                  
                 }
               },
               
@@ -78,13 +80,13 @@ class _HomeScreenState extends State<HomeScreen>  {
                     value: 'parametres',
                     child: Text('Paramètres'),
                   ),
-                  const PopupMenuItem(
+                  /*const PopupMenuItem(
                     value: 'profil',
                     child: Text('Profil'),
-                  ),
+                  )*/ 
                   const PopupMenuItem(
-                    value: 'deconnexion',
-                    child: Text('Déconnexion'),
+                    value: 'about',
+                    child: Text('About'),
                   ),
               ];
               },
@@ -115,10 +117,7 @@ class _HomeScreenState extends State<HomeScreen>  {
             icon: Icon(Icons.bar_chart),
             label: "Stats",
           ),
-          NavigationDestination(
-            icon: Icon(Icons.settings),
-            label: "Paramètres",
-          ),
+          
         ],
       ),
       floatingActionButton: _currentIndex == 0
