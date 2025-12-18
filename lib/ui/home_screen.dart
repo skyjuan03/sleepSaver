@@ -1,174 +1,11 @@
 
-
-// import 'package:flutter/material.dart';
-// import 'package:intl/intl.dart'; // Pour formater les dates (ex: "Lundi 12 Oct")
-// import '../database/database_helper.dart'; // Notre accès BDD
-// import '../models/sleep_session.dart'; // Notre modèle de données
-// import '../ui/stats.dart';
-// class HomeScreen extends StatefulWidget {
-//   const HomeScreen({Key? key}) : super(key: key);
-
-//   @override
-//   State<HomeScreen> createState() => _HomeScreenState();
-// }
-
-// class _HomeScreenState extends State<HomeScreen> {
-//   // Cette variable contiendra la liste de nos sessions récupérées
-//   // Initialement, c'est un "Future" (une promesse de liste)
-//   late Future<List<SleepSession>> _sessionsList;
-
-//   //Une list pour les pages de la navigation
-//   List pages = [
-//      HomeScreen(),
-//      StatScreen(),
-//   ];
-//   int pagesIndex = 0;
-//   @override
-//   void initState() {
-//     super.initState();
-//     // Au démarrage de l'écran, on lance la récupération des données
-//     _refreshSessions();
-//   }
-
-//   // Fonction pour recharger les données depuis la base de données
-//   void _refreshSessions() {
-//     setState(() {
-//       _sessionsList = DatabaseHelper.instance.readAllSessions();
-//     });
-//   }
-
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-      
-//       appBar: AppBar(
-//         title: const Text('SleepSaver' ),
-//         centerTitle: true,
-//         actions: [
-//           IconButton(
-//             icon: const Icon(Icons.more_vert),
-//             onPressed: () {
-//               //_refreshSessions();
-//             },
-//           ),
-//         ],
-//       ),
-//       //drawer: Drawer()
-      
-//       // FutureBuilder : Le widget qui gère l'attente des données
-      
-//       body : FutureBuilder<List<SleepSession>>(
-//         future: _sessionsList,
-//         builder: (context, snapshot) {
-//           // CAS 1 : On charge les données (Sablier)
-//           if (snapshot.connectionState == ConnectionState.waiting) {
-//             return const Center(child: CircularProgressIndicator());
-//           } 
-//           // CAS 2 : Erreur
-//           else if (snapshot.hasError) {
-//             return Center(child: Text("Erreur : ${snapshot.error}"));
-//           } 
-//           // CAS 3 : On a les données, mais la liste est vide
-//           else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-//             return const Center(
-//               child: Text(
-//                 "Aucun sommeil enregistré.\nAppuyez sur + pour commencer.",
-//                 textAlign: TextAlign.center,
-//                 style: TextStyle(fontSize: 16, color: Colors.grey),
-//               ),
-//             );
-//           } 
-//           // CAS 4 : Succès ! On affiche la liste
-//           else {
-//             final sessions = snapshot.data!;
-            
-//             return ListView.builder(
-//               itemCount: sessions.length,
-//               itemBuilder: (context, index) {
-//                 final session = sessions[index];
-//                 return _buildSessionCard(session);
-//               },
-//             );
-//           }
-//         },
-//       ),
-      
-
-//       // Le bouton flottant (+) pour ajouter une session plus tard
-//       floatingActionButton: FloatingActionButton(
-//         onPressed: () async {
-//           // Navigation : On va vers l'écran d'ajout (AddSessionScreen)
-//           // "await" signifie qu'on attend que l'utilisateur revienne de cet écran
-
-//           final result = await Navigator.pushNamed(context, '/add');
-//           // final result = await Navigator.push(
-//           //   context,
-//           //   MaterialPageRoute(builder: (context) => const AddSessionScreen()),
-//           // );
-
-//           // Si l'utilisateur a enregistré (result == true), on recharge la liste !
-//           if (result == true) {
-//             _refreshSessions();
-//           }
-//         },
-//         child: const Icon(Icons.add),
-//       ),
-      
-//       bottomNavigationBar: NavigationBar(
-//         destinations: [
-//           NavigationDestination(
-//             icon:Icon(Icons.home),
-//             label:"Home"
-//             ),
-//           NavigationDestination(
-//             icon:Icon(Icons.bar_chart),
-//             label:"Stats",
-            
-//             ),
-
-//         ]
-//       ), 
-//       );
-//   }
-
-//   // Une petite fonction pour dessiner une carte (Card) pour chaque session
-//   // Cela rend le code principal plus lisible
-//   Widget _buildSessionCard(SleepSession session) {
-//     // Formatage de la date (ex: 15/01/2023)
-//     String dateFormatted = DateFormat('dd/MM/yyyy').format(session.bedTime);
-//     // Formatage de l'heure (ex: 23:00)
-//     String bedTimeFormatted = DateFormat('HH:mm').format(session.bedTime);
-//     String wakeTimeFormatted = DateFormat('HH:mm').format(session.wakeTime);
-
-//     return Card(
-//       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-//       child: ListTile(
-//         leading: const Icon(Icons.bed, color: Colors.blue),
-//         title: Text("Nuit du $dateFormatted"),
-//         subtitle: Text("Coucher: $bedTimeFormatted - Réveil: $wakeTimeFormatted"),
-//         trailing: Container(
-//           padding: const EdgeInsets.all(8),
-//           decoration: BoxDecoration(
-//             color: Colors.blue.withValues(alpha: 30),
-//             borderRadius: BorderRadius.circular(10),
-//           ),
-//           child: Text(
-//             "${session.duration.inHours}h ${session.duration.inMinutes.remainder(60)}m",
-//             style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../database/database_helper.dart';
 import '../models/sleep_session.dart';
 import '../ui/stats.dart';
 import '../ui/settings.dart';
-// ÉCRAN PRINCIPAL (Le Cadre)
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
   @override
@@ -177,19 +14,21 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen>  {
 
-  //GlobalKey<_HistoryViewState> historyKey = GlobalKey<_HistoryViewState>();
-  // L'index de la page active (0 = Accueil/Historique, 1 = Stats)
   int _currentIndex = 0;
-
-  // La liste des pages à afficher
-  // Note : On retire HomeScreen() de cette liste pour éviter une boucle infinie.
-  // On y met le nouveau widget HistoryView() et votre StatScreen().
-  final List<Widget> _pages = [
-    const HistoryView(), // Page 0
-    const StatsScreen(),  // Page 1
-    const SettingsScreen(), // Page 2
-  ];
-
+  final GlobalKey<HistoryViewState> _historyKey = GlobalKey<HistoryViewState>();
+  late List<Widget> _pages;
+  @override
+  void initState() {
+    super.initState();
+    // INITIALISATION DES PAGES
+    // On doit le faire dans initState pour pouvoir utiliser _historyKey
+    final List<Widget> _pages = [
+      // On donne la clé à HistoryView
+      HistoryView(key: _historyKey), 
+      const StatScreen(),
+      const SettingsScreen(),
+    ];
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -197,14 +36,26 @@ class _HomeScreenState extends State<HomeScreen>  {
         title: const Text('SleepSaver'),
         centerTitle: false ,
         actions: [
-            IconButton (icon: const Icon(Icons.refresh, ), onPressed: () {
-              setState(() {
-
-                // Le setState ici va forcer le rebuild de HomeScreen,
-                //historyKey.currentState?._refreshSessions();
-                // ce qui rafraichira aussi HistoryView.
-              });
-            },),
+          // UTILISATION DU BOUTON
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: () {
+              // Si on est sur l'onglet Accueil (index 0)
+              if (_currentIndex == 0) {
+                // On utilise la clé pour appeler la méthode publique de l'enfant
+                setState(() {
+                  _historyKey.currentState?.refreshSessions();
+                
+                // Petit message pour confirmer
+                ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Liste rafraîchie !"), duration: Duration(milliseconds: 500))
+                );
+                });
+                
+              }
+            },
+          ),
+        
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert),
               onSelected: (value) {
@@ -237,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen>  {
               ];
               },
             ),
-          ],
+  ]
     ),    
       // C'est ici que la magie opère : on affiche la page correspondant à l'index
       body: _pages[_currentIndex],
@@ -269,22 +120,27 @@ class _HomeScreenState extends State<HomeScreen>  {
           ),
         ],
       ),
-
-      
-      // Le bouton + n'apparait que si on est sur la page d'accueil (index 0)
-      floatingActionButton: _currentIndex == 0 
+      floatingActionButton: _currentIndex == 0
           ? FloatingActionButton(
               onPressed: () async {
-                 final result = await Navigator.pushNamed(context, '/add');
-                // Si on a ajouté une session, on veut rafraichir la liste.
-                // Comme la liste est maintenant dans HistoryView, 
-                // on gérera le rafraichissement autrement (voir ci-dessous)
-                // ou on force un rebuild complet avec setState.
-                setState(() {}); 
+                // On attend que l'utilisateur revienne de l'écran d'ajout
+                final result = await Navigator.pushNamed(context, '/add');
+
+                // Si l'utilisateur a bien ajouté une session (result == true)
+                if (result == true) {
+                  // C'EST ICI LE SECRET : On utilise la clé pour forcer le rechargement !
+                  // Le ?. évite le crash si la vue n'est pas chargée
+                  _historyKey.currentState?.refreshSessions();
+                  
+                  // Optionnel : un petit message de succès
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Nouvelle nuit ajoutée !")),
+                  );
+                }
               },
               child: const Icon(Icons.add),
             )
-          : null, // Pas de bouton sur la page stats
+          : null,
     );
   }
   
@@ -296,21 +152,19 @@ class HistoryView extends StatefulWidget {
   const HistoryView({Key? key}) : super(key: key);
 
   @override
-  State<HistoryView> createState() => _HistoryViewState();
+  State<HistoryView> createState() => HistoryViewState();
 }
 
-class _HistoryViewState extends State<HistoryView> {
+class HistoryViewState extends State<HistoryView> {
   late Future<List<SleepSession>> _sessionsList;
 
   @override
   void initState() {
     super.initState();
-    _refreshSessions();
+    refreshSessions();
   }
 
-  // Cette méthode est publique pour qu'on puisse l'appeler si besoin, 
-  // mais le setState du parent (HomeScreen) va souvent suffire à recharger ce widget.
-  void _refreshSessions() {
+  void refreshSessions() {
     setState(() {
       _sessionsList = DatabaseHelper.instance.readAllSessions();
       
@@ -348,7 +202,7 @@ class _HistoryViewState extends State<HistoryView> {
     );
   }
 
-  Widget _buildSessionCard(SleepSession session) {
+Widget _buildSessionCard(SleepSession session) {
     String dateFormatted = DateFormat('dd/MM/yyyy').format(session.bedTime);
     String bedTimeFormatted = DateFormat('HH:mm').format(session.bedTime);
     String wakeTimeFormatted = DateFormat('HH:mm').format(session.wakeTime);
@@ -359,11 +213,76 @@ class _HistoryViewState extends State<HistoryView> {
         leading: const Icon(Icons.bed, color: Colors.blue),
         title: Text("Nuit du $dateFormatted"),
         subtitle: Text("$bedTimeFormatted - $wakeTimeFormatted"),
-        trailing: Text(
-          "${session.duration.inHours}h ${session.duration.inMinutes.remainder(60)}m",
-          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue),
+        
+        // Ajout du bouton supprimer dans le le trailing
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min, // Important : prend juste la place nécessaire
+          children: [
+            // 1. La durée de sommeil
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.blue.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                "${session.duration.inHours}h ${session.duration.inMinutes.remainder(60)}m",
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue),
+              ),
+            ),
+            
+            const SizedBox(width: 8), // Un peu d'espace
+            
+            // 2. Le bouton poubelle
+            IconButton(
+              icon: const Icon(Icons.delete, color: Colors.redAccent),
+              onPressed: () {
+                // Au clic, on lance la confirmation
+                _confirmDelete(session.id!); 
+              },
+            ),
+          ],
         ),
       ),
     );
   }
-}
+
+  // Petite fonction pour afficher la fenêtre de confirmation
+  void _confirmDelete(int sessionId) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text("Supprimer cette nuit ?"),
+          content: const Text("Cette action est irréversible et affectera vos statistiques."),
+          actions: [
+            TextButton(
+              child: const Text("Annuler"),
+              onPressed: () {
+                Navigator.of(context).pop(); // Ferme la fenêtre
+              },
+            ),
+            TextButton(
+              child: const Text("Supprimer", style: TextStyle(color: Colors.red)),
+              onPressed: () async {
+                // 1. On ferme d'abord la fenêtre de dialogue
+                Navigator.of(context).pop();
+                
+                // 2. On supprime dans la BDD
+                await DatabaseHelper.instance.deleteSession(sessionId);
+                
+                // 3. On rafraîchit la liste pour que la carte disparaisse
+                refreshSessions(); 
+                
+                // 4. Message de confirmation
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Session supprimée')),
+                );
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+}  

@@ -35,7 +35,7 @@ class _AddSessionScreenState extends State<AddSessionScreen> {
   Future<void> _pickDateTime(bool isBedTime) async {
     final initialDate = isBedTime ? _bedTime : _wakeTime;
 
-    // 1. Ouvrir le calendrier (Date)
+    // Ouvrir le calendrier (Date)
     final date = await showDatePicker(
       context: context,
       initialDate: initialDate,
@@ -45,7 +45,7 @@ class _AddSessionScreenState extends State<AddSessionScreen> {
 
     if (date == null) return; // Si l'utilisateur annule, on arrête tout
 
-    // 2. Ouvrir l'horloge (Heure)
+    // Ouvrir l'horloge (Heure)
     final time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(initialDate),
@@ -53,7 +53,7 @@ class _AddSessionScreenState extends State<AddSessionScreen> {
 
     if (time == null) return; // Si l'utilisateur annule, on arrête tout
 
-    // 3. Combiner Date + Heure et mettre à jour l'écran
+    // Combiner Date + Heure et mettre à jour l'écran
     setState(() {
       final newDateTime = DateTime(
         date.year, date.month, date.day, 
@@ -152,7 +152,7 @@ class _AddSessionScreenState extends State<AddSessionScreen> {
     );
   }
 
-  // Un petit widget personnalisé pour éviter de répéter le code des lignes (Tiles)
+  // Un petit widget personnalisé pour éviter de répéter le code des lignes 
   Widget _buildDateTile({
     required String title,
     required DateTime dateTime,

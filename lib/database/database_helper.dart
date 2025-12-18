@@ -1,17 +1,15 @@
-import 'package:sqflite/sqflite.dart'; // Le paquet pour gérer SQLite
-import 'package:path/path.dart'; // Le paquet pour trouver le chemin des fichiers sur le téléphone
-import '../models/sleep_session.dart'; // On importe notre modèle créé juste avant
+import 'package:sqflite/sqflite.dart'; // Paquet pour gérer SQLite
+import 'package:path/path.dart'; //  paquet pour trouver le chemin des fichiers sur le téléphone
+import '../models/sleep_session.dart'; //  Importation notre modèle créé juste avant 
 
 class DatabaseHelper {
-  // 1. Le Singleton (Patron de conception)
-  // Cela garantit qu'il n'y a qu'une seule instance de la base de données ouverte
-  // à la fois. C'est comme avoir un seul bibliothécaire pour gérer les livres.
+  // Singleton (une seule instance de DatabaseHelper)
   static final DatabaseHelper instance = DatabaseHelper._init();
   static Database? _database;
 
   DatabaseHelper._init();
 
-  // 2. Accès à la base de données
+  // Accès à la base de données
   // Si la base est déjà ouverte, on la renvoie. Sinon, on l'initialise.
   Future<Database> get database async {
     if (_database != null) return _database!;
@@ -31,8 +29,7 @@ class DatabaseHelper {
     return await openDatabase(path, version: 1, onCreate: _createDB);
   }
 
-  // 4. Création de la table (Schéma)
-  // C'est ici qu'on utilise le SQL pour définir les colonnes.
+  //  Création de la table (Schéma)
   Future _createDB(Database db, int version) async {
     // On définit le type des colonnes :
     // id -> Entier qui s'incrémente tout seul (1, 2, 3...)
@@ -53,7 +50,7 @@ class DatabaseHelper {
     ''');
   }
 
-  // 5. Opérations CRUD (Create, Read, Update, Delete)
+  // Opérations CRUD (Create, Read, Update, Delete) sur la bd
 
   // AJOUTER une session (Create)
   Future<int> createSession(SleepSession session) async {
@@ -64,7 +61,7 @@ class DatabaseHelper {
   }
 
   // LIRE toutes les sessions (Read)
-  // Utile pour afficher l'historique et les stats [cite: 13]
+  // Utile pour afficher l'historique et les stats
   Future<List<SleepSession>> readAllSessions() async {
     final db = await instance.database;
 
@@ -75,7 +72,7 @@ class DatabaseHelper {
     return result.map((json) => SleepSession.fromMap(json)).toList();
   }
   
-  // Supprimer une session (optionnel mais utile pour le développement)
+  // Supprimer une session (Delete)
   Future<int> deleteSession(int id) async {
     final db = await instance.database;
     return await db.delete(
